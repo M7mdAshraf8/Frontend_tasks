@@ -1,0 +1,71 @@
+:root {
+  --violet-light: hsl(254, 88%, 90%);
+  --violet-dark: hsl(256, 67%, 59%);
+  --orange-light: hsl(31, 66%, 93%);
+  --orange-main: hsl(39, 100%, 71%);
+  --white: #fff;
+}
+
+body {
+  background: #f7f7f7;
+  font-family: 'DM Sans', sans-serif;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-areas:
+    "creator hero hero timing"
+    "creator hero hero timing"
+    "creator platforms schedule timing"
+    "ai platforms schedule timing"
+    "ai stats growth growth"
+    "ai stats growth growth";
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: auto;
+  min-height: 800px;
+}
+
+.card {
+  padding: 1.5rem;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero     { grid-area: hero; background: var(--violet-dark); color: var(--white); text-align: center; justify-content: center; }
+.platforms{ grid-area: platforms; background: var(--white); }
+.schedule { grid-area: schedule; background: var(--orange-main); }
+.timing   { grid-area: timing; background: var(--violet-light); }
+.growth   { grid-area: growth; background: var(--violet-dark); color: var(--white); flex-direction: row; align-items: center; justify-content: space-around; }
+.stats    { grid-area: stats; background: var(--white); }
+.creator  { grid-area: creator; background: var(--orange-light); }
+.ai       { grid-area: ai; background: var(--orange-main); }
+
+.card img {
+  max-width: 200px;
+  object-fit: contain;
+  margin: 0.5rem auto 0;
+}
+.platforms img, .schedule img, .stats img, .creator img, .ai img { max-width: 160px; }
+.timing img { max-width: 220px; }
+.growth img { max-width: 180px; }
+
+.hero h1 { font-size: 2.4rem; font-weight: 700; margin-bottom: 1.2rem; }
+.stats h2 { font-size: 3rem; font-weight: 700; }
+.highlight { color: var(--orange-main) !important; }
+
+@media(max-width: 992px){
+  .layout-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "hero" "platforms" "schedule" "timing" "growth" "stats" "creator" "ai";
+  }
+  .growth { flex-direction: column; text-align: center; }
+  .hero h1 { font-size: 2rem; }
+  .card { min-height: 250px; }
+  .card img { margin-top: 1rem; }
+}
